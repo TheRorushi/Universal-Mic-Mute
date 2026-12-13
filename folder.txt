@@ -1,0 +1,22 @@
+Folder PATH listing for volume Windows X-Lite
+Volume serial number is 98A2-80BD
+C:.
+    .gitignore
+    app.ico
+    App.xaml
+    App.xaml.cs
+    build.bat
+    folder.txt
+    KeyboardHook.cs
+    MainWindow.xaml
+    MainWindow.xaml.cs
+    OFF.png
+    ON.png
+    OverlayWindow.xaml
+    OverlayWindow.xaml.cs
+    README.md
+    UniversalMicMute.csproj
+    UniversalMicMute.sln
+    
+No subfolders exist 
+
