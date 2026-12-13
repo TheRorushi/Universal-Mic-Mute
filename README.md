@@ -1,38 +1,48 @@
-# Universal Mic Mute Toggle
+# Universal Mic Mute (UMM)
 
-Super lightweight WPF (.NET 8) application that toggles mute on a selected microphone via any global hotkey or key combo.
+Lightweight WPF (.NET 8) app that toggles mute on a selected microphone with a global hotkey. Runs in the system tray with an on-screen muted indicator.
 
 ## Features
-- Select any microphone device from a dropdown
-- Set hotkey by clicking "Set Hotkey" then pressing any single key or combination (Ctrl/Alt/Shift/Win + key)
-- Apply button saves settings
-- Runs in system tray (starts minimized)
-- On-screen "disabled speaker" overlay that appears when the mic is muted
-- Drag the overlay to reposition it (click "Edit Location", drag the icon, then Apply)
-- Extremely light: only depends on NAudio
+- Pick any microphone from a dropdown
+- Set a global hotkey (any key or Ctrl/Alt/Shift/Win combo)
+- System tray (starts minimized)
+- Movable/resizable mute overlay
+- Dark mode, launch at startup, registry settings, uninstall button
+- Single dependency: NAudio
 
-## Build Requirements
-- .NET 8 SDK (Desktop)
+## Requirements
 - Windows
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) (Desktop) to build
 
-## Build & Run
-```bash
-cd MicMuteToggle
+## Build (release EXE)
+
+Double-click **`build.bat`**, or from a terminal in this folder:
+
+```bat
+build.bat
+```
+
+That runs a self-contained single-file publish and copies the result to:
+
+```
+Umm\UniversalMicMute.exe
+```
+
+Run that EXE — no extra install needed.
+
+## Dev build (optional)
+
+```bat
 dotnet build -c Release
 dotnet run -c Release
 ```
 
-Or open the folder in Visual Studio / Rider and build.
+Or open `UniversalMicMute.sln` in Visual Studio / Rider.
 
-## Publish (optional single-folder)
-```bash
-dotnet publish -c Release -r win-x64 --self-contained false
-```
-
-Settings are stored in `%AppData%\MicMuteToggle\settings.json`.
+## Settings
+Stored in the registry under `HKCU\SOFTWARE\UniversalMicMute` (not a config file).
 
 ## Notes
-- The overlay only appears while the selected microphone is muted.
-- Hotkey is global and works even when the app is in the tray.
-- Closing the main window hides it to the tray; use the tray icon to reopen or Exit.
-- The on-screen icon is a simple vector muted-speaker. You can restyle it in `OverlayWindow.xaml` if desired.
+- Overlay shows only while the selected mic is muted.
+- Hotkey works while the app is in the tray.
+- Closing the window hides to tray; use the tray icon to reopen or Exit.
